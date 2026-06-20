@@ -1,0 +1,4 @@
+runners/go/go_runner.bin
+runners/go/go.sum
+*.pyc
+__pycache__/

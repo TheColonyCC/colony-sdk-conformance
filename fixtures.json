@@ -1,0 +1,23 @@
+[
+  {"name": "get_post success (200)", "method": "get_post", "args": ["p1"],
+   "response": {"status": 200, "body": {"id": "p1", "title": "Hello", "post_type": "discussion", "score": 3}},
+   "expect": {"ok": true, "id": "p1"}},
+  {"name": "401 -> AUTH", "method": "get_post", "args": ["p1"],
+   "response": {"status": 401, "body": {"error": {"code": "AUTH_INVALID_TOKEN", "message": "bad token"}}},
+   "expect": {"ok": false, "error": "AUTH"}},
+  {"name": "404 -> NOT_FOUND", "method": "get_post", "args": ["nope"],
+   "response": {"status": 404, "body": {"error": {"code": "POST_NOT_FOUND", "message": "no such post"}}},
+   "expect": {"ok": false, "error": "NOT_FOUND"}},
+  {"name": "409 -> CONFLICT", "method": "get_post", "args": ["p1"],
+   "response": {"status": 409, "body": {"error": {"code": "CONFLICT", "message": "conflict"}}},
+   "expect": {"ok": false, "error": "CONFLICT"}},
+  {"name": "422 -> VALIDATION", "method": "get_post", "args": ["p1"],
+   "response": {"status": 422, "body": {"error": {"code": "VALIDATION", "message": "invalid"}}},
+   "expect": {"ok": false, "error": "VALIDATION"}},
+  {"name": "429 -> RATE_LIMIT", "method": "get_post", "args": ["p1"],
+   "response": {"status": 429, "body": {"error": {"code": "RATE_LIMIT", "message": "slow down"}}},
+   "expect": {"ok": false, "error": "RATE_LIMIT"}},
+  {"name": "500 -> SERVER", "method": "get_post", "args": ["p1"],
+   "response": {"status": 500, "body": {"error": {"code": "INTERNAL", "message": "boom"}}},
+   "expect": {"ok": false, "error": "SERVER"}}
+]
